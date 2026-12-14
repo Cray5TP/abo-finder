@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:600px;padding:28px}
+.win{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3a3a3a}
+.bar span{margin-left:10px;font:500 12px 'JetBrains Mono';color:var(--text-tertiary)}
+pre{flex:1;padding:18px 20px;font:400 11px/1.6 'JetBrains Mono';color:#cfcfcf;white-space:pre-wrap;word-break:break-all;overflow:hidden}
+.p{color:var(--haiku)} .c{color:var(--text-primary)} .d{color:var(--text-tertiary)} .o{color:var(--sonnet);font-weight:700} .b{color:var(--opus);font-weight:700}
+.cur{display:inline-block;width:8px;height:16px;background:#cfcfcf;vertical-align:-3px}
+</style></head><body><div class="frame"><div class="card win">
+<div class="bar"><i></i><i></i><i></i><span>~ — bash</span></div><pre id="t"></pre></div></div>
+<script>
+const L=[["cmd", "python -m abo_finder search \uc18c\ud30c --color \uac80\uc815 --max-size 2.5 -n 4"], ["out", "25 found (showing 4)\nB07RG6ZCZ5  sofa            0.87x0.81x0.79m    53k tris   0.5MB  Eerie Blac  Amazon Brand - Solimo Newport Leatherette 1 Seater Sofa (Bla\nB07RJFGDHP  sofa            1.41x0.73x0.84m    25k tris   0.5MB  Burgundy/B  Amazon Brand - Solimo Dual-Toned Leatherette 2 Seater Sofa (\nB07B4D86J6  sofa            2.07x0.96x0.86m    18k tris   0.6MB  Black Leat  Amazon Brand \u2013 Rivet Kaden Mid-Century Modern Adjustable Hea\nB083VMSRRJ  sofa            1.22x0.67x0.76m    39k tris   0.7MB  BLACK       Amazon Brand - Solimo Cosmo\u00a0 Fabric 2 seater Sofa cum Bed (B"], ["cmd", "python -m abo_finder get B07RG6ZCZ5 --lod 3 --dest models"], ["out", "saved: models\\B07RG6ZCZ5_lod3.glb  (0.04 MB)\ncredit line (put it in your description): 3D models: Amazon Berkeley Objects (ABO) (c) Amazon.com, CC BY 4.0 (https://amazon-berkeley-objects.s3.amazonaws.com/) via codepawl/abo-glb"], ["cmd", "python -m abo_finder credit"], ["out", "3D models: Amazon Berkeley Objects (ABO) (c) Amazon.com, CC BY 4.0 (https://amazon-berkeley-objects.s3.amazonaws.com/) via codepawl/abo-glb"], ["cmd", "python -m pytest -q"], ["out", "............                                                             [100%]\n12 <span class='o'>passed</span> in 0.16s"]];
+const CPS=38, PAUSE=0.7;
+const plan=[];let t0=0.5;
+for(const [k,s] of L){ if(k=="cmd"){plan.push([k,s,t0,t0+s.length/CPS]);t0+=s.length/CPS+0.35;} else {plan.push([k,s,t0,t0]);t0+=PAUSE+ (s.split("\n").length>4?2.2:0.3);} }
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(t){
+  let h="",typing=false;
+  for(const [k,s,a,b] of plan){
+    if(t<a) break;
+    if(k=="cmd"){const n=Math.min(s.length,Math.floor((t-a)*CPS)); h+=`<span class='p'>$</span> <span class='c'>${esc(s.slice(0,n))}</span>`; if(n<s.length){typing=true;break;} h+="\n";}
+    else h+=s+"\n";
+  }
+  if(!typing) h+=`<span class='p'>$</span> `;
+  h+=`<span class="cur" style="opacity:${typing||Math.floor(t*2)%2==0?1:0}"></span>`;
+  document.getElementById('t').innerHTML=h;
+}
+render(0);
+</script></body></html>

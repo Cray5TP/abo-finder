@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abo-finder"
+version = "0.1.0"
+description = "Search, preview and download real-size glb models from the Amazon Berkeley Objects set"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+sheet = ["pillow"]
+dev = ["pytest", "pillow", "matplotlib"]
+
+[project.scripts]
+abo-finder = "abo_finder.cli:main"
+
+[tool.setuptools]
+packages = ["abo_finder"]

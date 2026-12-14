@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-14",
+ "machine": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD, Windows, Python 3.12.8",
+ "objects": 7953,
+ "categories": 98,
+ "top_categories": [
+  [
+   "chair",
+   1184
+  ],
+  [
+   "sofa",
+   859
+  ],
+  [
+   "rug",
+   817
+  ],
+  [
+   "wall art",
+   599
+  ],
+  [
+   "table",
+   584
+  ],
+  [
+   "home furniture and decor",
+   549
+  ],
+  [
+   "lamp",
+   345
+  ],
+  [
+   "stool seating",
+   340
+  ]
+ ],
+ "median_longest_side_m": 1.03,
+ "median_pack_mb": 1.22,
+ "total_pack_gb": 12.2,
+ "catalog_load_s": 0.11,
+ "search_ms": {
+  "sofa": {
+   "hits": 1004,
+   "median_ms": 37.9,
+   "max_ms": 53.9
+  },
+  "\uc18c\ud30c": {
+   "hits": 1004,
+   "median_ms": 34.6,
+   "max_ms": 54.2
+  },
+  "chair wood": {
+   "hits": 222,
+   "median_ms": 37.3,
+   "max_ms": 48.2
+  },
+  "\uc758\uc790 \ub098\ubb34": {
+   "hits": 222,
+   "median_ms": 30.7,
+   "max_ms": 39.1
+  },
+  "lamp": {
+   "hits": 354,
+   "median_ms": 27.5,
+   "max_ms": 30.5
+  },
+  "rug": {
+   "hits": 866,
+   "median_ms": 27.8,
+   "max_ms": 33.7
+  },
+  "table": {
+   "hits": 870,
+   "median_ms": 28.2,
+   "max_ms": 36.1
+  },
+  "bookcase": {
+   "hits": 50,
+   "median_ms": 24.7,
+   "max_ms": 26.8
+  }
+ },
+ "search_median_ms_all": 29.4,
+ "side_edges_m": [
+  0,
+  0.25,
+  0.5,
+  1,
+  1.5,
+  2,
+  3,
+  100
+ ],
+ "side_hist": [
+  226,
+  762,
+  2720,
+  1510,
+  1022,
+  1388,
+  323
+ ],
+ "pack_edges_mb": [
+  0,
+  0.25,
+  0.5,
+  1,
+  2,
+  4,
+  1000
+ ],
+ "pack_hist": [
+  505,
+  975,
+  1857,
+  2289,
+  2066,
+  261
+ ],
+ "sheet_ids": [
+  "B075X5TMVT",
+  "B07B4D84F8",
+  "B07RG6ZCZ5",
+  "B075X3SHW4",
+  "B07RJFGDHP",
+  "B0714QGLNB",
+  "B07JCRRBGN",
+  "B075NP5K3L",
+  "B075X2X4GY",
+  "B083VMV2VZ",
+  "B07B4MGRHY",
+  "B07RHB221M"
+ ]
+}
