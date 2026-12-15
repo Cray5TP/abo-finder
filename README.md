@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Typing a search for sofas, results appear with six real thumbnails" width="70%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a model folder named by opaque ids (synthetic 300-product catalog in the real metadata format). Right: real `abo-finder search` output on that catalog, with a Korean word, a size limit and a color filter. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 You need a believable sofa, lamp or rug for a Blender or three.js scene, at the right size. The [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/) set has thousands of them as ready-to-open glb files, but the catalog is a 9 MB JSONL and the whole set is 12 GB. `abo-finder` searches the catalog, draws a contact sheet of thumbnails so you can choose by eye, and downloads just the ids you pick into a folder you name.

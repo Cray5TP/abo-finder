@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Typing a search for sofas, results appear with six real thumbnails" width="70%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 알 수 없는 ID로만 이름 붙은 모델 폴더(실제 메타데이터 형식의 가상 300개 카탈로그), 오른쪽은 같은 카탈로그에 한국어 단어·크기 제한·색 필터로 `abo-finder search`를 돌린 실제 출력이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤔 왜 만들었나요
 
 블렌더나 three.js 장면에 맞는 크기의 소파·램프·러그가 필요할 때가 있어요. [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/)에는 바로 열 수 있는 glb가 수천 개 있지만, 목록은 9 MB짜리 JSONL이고 전체는 12 GB예요. `abo-finder`는 목록을 검색하고, 썸네일 모음 그림을 만들어 눈으로 고르게 하고, 고른 id만 지정한 폴더에 받아요.
