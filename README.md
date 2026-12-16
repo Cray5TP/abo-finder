@@ -25,6 +25,10 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Typing a search for sofas, results appear with six real thumbnails" width="70%"></p>
 
+## 🌱 New here?
+
+Say you are building a 3D room on a computer and need a sofa that is really sofa-sized, not a giant or a toy. Amazon has published thousands of such models, but they sit in a 12 GB pile with unhelpful file names. This tool lets you type "sofa" (or `소파`), see small pictures, and download only the few files you want. It is for people who make 3D scenes, games or web 3D and do not want to dig through a huge download. The headline "29 ms" is how long one search takes, about a tenth of a blink, so results appear as fast as you can type.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -74,6 +78,8 @@ The first run downloads the catalog (about 9 MB) and thumbnails one at a time wi
 
 **How measured:** `python analysis/measure.py` on an AMD64 (Family 25) Windows PC, Python 3.12.8, 2026-12-14. Search time is the median of 20 runs per query for 8 queries over all 7,953 entries; the 8 medians range from 24.7 to 37.9 ms and their median is 29 ms. Raw numbers: `analysis/results.json`.
 
+**How to read the numbers:** for search time, lower is better. Under about 100 ms feels instant; 29 ms is well inside that, and a slow tool would be over a second. For download size, lower is better too: 1.22 MB per model is small (a phone photo is often 3 to 5 MB), while a large model could be tens of MB, which is why `--lod` exists. For the size histogram, a longest side near 1 m means a stool or a small table, and 2 m or more means a sofa or a rug, which is what "real size" lets you check.
+
 ## ⚙️ How it works
 
 The catalog (`metadata.jsonl` from the Hugging Face dataset `codepawl/abo-glb`) is loaded into a list of dicts. A query is turned into whole-word regexes (`pot` does not match `pottery`, plural `s` is allowed) and every entry is checked against name, type, style, material, color and brand. Results are ranked: words in the product name first (the catalog's type field is often wrong, a bed filed as chair), then matching type, then the lighter file. `get` downloads one file with a `.part` temp name and skips files that already exist.
@@ -86,6 +92,27 @@ The catalog (`metadata.jsonl` from the Hugging Face dataset `codepawl/abo-glb`) 
 - Some models show brand logos; check before using them in public work.
 - Measured on one machine and one network; download speed depends on the host, and I did not benchmark it.
 - I did not open the downloaded glb files in Blender or three.js in this release; the dataset states they are standard glb.
+
+## 📖 Words used here
+
+- **3D model / glb:** a 3D object stored as one file. `glb` is a common file type that Blender, three.js and many viewers can open.
+- **Blender / three.js:** Blender is a free 3D program. three.js is a toolkit for showing 3D inside a web page.
+- **Real size (metres, Y-up):** the model is built at the size of the real object, measured in metres, and "up" in the file means the Y direction. So a 2 m sofa really is 2 m in your scene.
+- **PBR textures:** surface pictures (colour, roughness and so on) that make wood look like wood and metal look like metal under light.
+- **Catalog / metadata:** the list that describes every model (name, type, colour, brand) without containing the models themselves.
+- **JSONL:** a plain text file with one record per line. Programs read it easily.
+- **Command line (CLI):** a tool you use by typing a command in a terminal window instead of clicking buttons.
+- **Thumbnail / contact sheet:** a thumbnail is a small preview picture. A contact sheet puts many of them on one page so you can choose by eye.
+- **LOD (level of detail):** lighter versions of the same model with fewer details. `--lod 3` gives the lightest one.
+- **Tris:** short for triangles. 3D surfaces are built from triangles, and more triangles means a heavier model (`--max-tris` sets a limit).
+- **ms (millisecond):** one thousandth of a second.
+- **Median:** the middle value when you sort all results. It is not thrown off by a few unusually slow or fast runs.
+- **MB / GB:** units of file size. 1 GB is about 1,000 MB.
+- **Regex (regular expression):** a short pattern used to match text, here to match whole words.
+- **Linear scan / index:** a linear scan checks every entry one by one. An index is a prepared lookup table that avoids that. This tool has no index and is still fast for 7,953 entries.
+- **Hugging Face dataset:** a website where people share data files. The catalog and models are downloaded from there.
+- **MIT / CC BY 4.0:** licences. MIT lets you use the code freely. CC BY 4.0 lets you use the models if you credit the author.
+- **pip / pytest / Pillow:** pip installs Python programs, pytest runs the tests, and Pillow is the picture library needed only for `sheet`.
 
 ## 📄 License and credit
 
