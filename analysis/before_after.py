@@ -3,14 +3,18 @@
     python analysis/before_after.py
 """
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
 BG, PANEL, FG, DIM = (22, 24, 29), (13, 17, 23), (201, 209, 217), (125, 133, 144)
 RED, GREEN, AMBER = (255, 123, 114), (126, 231, 135), (240, 190, 90)
+KO = "--ko" in sys.argv  # Korean twin: python analysis/before_after.py --ko  ->  before-after.ko.png
 W, M, PW = 1600, 20, 770  # image width, margin, panel width
 
 
 def font(size, mono=True, extra=None):
+    if KO and not mono:
+        extra = ["malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"]
     names = extra or (["consola.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf", "Menlo.ttc"] if mono
              else ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf", "Helvetica.ttc"])
     for n in names:
@@ -82,7 +86,7 @@ def compose(before, after, cap_b, cap_a, out):
     H = M + 44 + ph + 14 + 24 * max(len(c) for c in caps) + M
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    for i, (p, label, col, cap) in enumerate(zip(panels, ("Before", "After"), (RED, GREEN), caps)):
+    for i, (p, label, col, cap) in enumerate(zip(panels, (("이전", "이후") if KO else ("Before", "After")), (RED, GREEN), caps)):
         x = M + i * (PW + M)
         d.text((x, M), label, font=lf, fill=col)
         img.paste(p, (x, M + 44))
@@ -115,9 +119,9 @@ for _ in range(300):
 home = pathlib.Path(tempfile.mkdtemp())
 (home / "metadata.jsonl").write_text("\n".join(json.dumps(m) for m in meta), encoding="utf-8")
 
-before = [("$ ls objects/ | head -n 16   # what the dataset looks like on disk", DIM)] + \
+before = [("$ ls objects/ | head -n 16   # " + ("디스크에 있는 데이터셋 모습" if KO else "what the dataset looks like on disk"), DIM)] + \
          [(f"{m['id']}/{m['id']}.glb   {m['pack_bytes'] / 1e6:.1f} MB", FG) for m in meta[:16]] + \
-         [(f"... {len(meta) - 16} more folders. Which one is a sofa under 2 m?", AMBER)]
+         [(f"... {len(meta) - 16}" + (" 개 폴더가 더 있어요. 2 m 이하 소파는 어느 것일까요?" if KO else " more folders. Which one is a sofa under 2 m?"), AMBER)]
 
 env = {**os.environ, "ABO_HOME": str(home), "PYTHONUTF8": "1", "PYTHONPATH": str(ROOT)}
 after = []
@@ -127,7 +131,9 @@ for args in (["search", "소파", "--max-size", "2", "-n", "6"], ["search", "cha
     after += [(l, GREEN) for l in (r.stdout + r.stderr).strip().splitlines()]
     after.append(("", FG))
 h = 34 + 24 * 19
-compose(term(before, 13, "dataset folder", min_h=h), term(after[:-1], 12, "abo-finder", min_h=h),
+compose(term(before, 13, "데이터셋 폴더" if KO else "dataset folder", min_h=h), term(after[:-1], 12, "abo-finder", min_h=h),
+        "가상 카탈로그(실제 메타데이터 형식의 가짜 제품 300개): 파일 이름이 의미 없는 id라 검색할 단서가 없어요." if KO else
         "Synthetic catalog (300 made-up products in the real metadata format): files named by opaque ids, nothing to search by.",
+        "같은 카탈로그에서 abo-finder가 낸 실제 결과: 한국어 검색어, 크기 제한, 색 필터로 찾고 실제 크기와 삼각형 수까지 보여 줘요." if KO else
         "Real output of abo-finder on that same catalog: a Korean word, a size limit and a color filter, with real-world sizes and triangle counts.",
-        str(ROOT / "assets" / "before-after.png"))
+        str(ROOT / "assets" / ("before-after.ko.png" if KO else "before-after.png")))

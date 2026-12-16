@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="Find a real-size 3D model in 29 ms. 7,953 models, 98 categories." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="Find a real-size 3D model in 29 ms. 7,953 models, 98 categories." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇬🇧 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="Search latency for 8 queries, 25 to 38 ms each, Korean and English" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="Search latency for 8 queries, 25 to 38 ms each, Korean and English" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="Typing a search for sofas, results appear with six real thumbnails" width="70%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 알 수 없는 ID로만 이름 붙은 모델 폴더(실제 메타데이터 형식의 가상 300개 카탈로그), 오른쪽은 같은 카탈로그에 한국어 단어·크기 제한·색 필터로 `abo-finder search`를 돌린 실제 출력이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
 
@@ -63,12 +63,12 @@ abo-finder get B07RG6ZCZ5 --lod 3 --dest ./models
 
 <table align="center">
 <tr>
-<td align="center"><img src="assets/categories.png" alt="종류별 모델 수: chair 1,184, sofa 859, rug 817" width="100%"><br><sub><b>그림 1</b> 상품 종류 98개, 의자·소파·러그가 많아요</sub></td>
-<td align="center"><img src="assets/sizes.png" alt="가장 긴 변 분포, 중앙값 1.03 m" width="100%"><br><sub><b>그림 2</b> 가장 긴 변의 중앙값은 1.03 m(실제 크기)</sub></td>
+<td align="center"><img src="assets/categories.ko.png" alt="종류별 모델 수: chair 1,184, sofa 859, rug 817" width="100%"><br><sub><b>그림 1</b> 상품 종류 98개, 의자·소파·러그가 많아요</sub></td>
+<td align="center"><img src="assets/sizes.ko.png" alt="가장 긴 변 분포, 중앙값 1.03 m" width="100%"><br><sub><b>그림 2</b> 가장 긴 변의 중앙값은 1.03 m(실제 크기)</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/download-size.png" alt="모델당 받는 크기, 중앙값 1.22 MB" width="100%"><br><sub><b>그림 3</b> 모델당 중앙값 1.22 MB, 전체 12.2 GB</sub></td>
-<td align="center"><img src="assets/sheet.png" alt="소파 썸네일 12개 모음" width="100%"><br><sub><b>그림 4</b> 실제 썸네일 모음(실행 중 받은 12개, 그림 안에 출처 표기)</sub></td>
+<td align="center"><img src="assets/download-size.ko.png" alt="모델당 받는 크기, 중앙값 1.22 MB" width="100%"><br><sub><b>그림 3</b> 모델당 중앙값 1.22 MB, 전체 12.2 GB</sub></td>
+<td align="center"><img src="assets/sheet.ko.png" alt="소파 썸네일 12개 모음" width="100%"><br><sub><b>그림 4</b> 실제 썸네일 모음(실행 중 받은 12개, 그림 안에 출처 표기)</sub></td>
 </tr>
 </table>
 
